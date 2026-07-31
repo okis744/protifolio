@@ -1,0 +1,253 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+   background: linear-gradient(to left, rgb(32, 32, 32),#C69B7B);
+   animation: fadeIn 1s ease-out both;
+}
+
+a{
+  transform: translate(-50%);
+    color: white;
+    font-family: sans-serif;
+  text-decoration: none;
+ transition: color 0.3s ease, transform 0.3s ease;
+ font-family: sans-serif;
+ font-size: larger;
+  animation: fadeInDown 0.8s ease-out both;
+}
+a::after{
+    background: #e6e2e0;
+    transition: all 0.3s ease;
+}
+a:hover::after{
+    width: 100%;
+    left: 0;
+}
+a:hover{
+    color:#c85a31;
+    transform: translateY(-3px);
+}
+
+
+nav{
+display: flex;
+justify-content: space-between;
+margin-top: 3em;
+margin-left: 10em;
+margin-right: 10em;
+align-items: center;
+animation: fadeInDown 0.8s ease-out both;
+}
+
+   
+.about p{
+    font-size: 18px;
+    line-height: 1.8; 
+    color:white;
+    max-width: 800px; 
+    padding: 20px 0;
+    margin-bottom: 1em;
+    font-family: sans-serif;
+    transition: color 0.3s ease;
+    animation: fadeInUp 1s ease-out 0.2s both;
+}
+
+main{
+    display: flex;
+    margin-top: 5em;
+    gap: 5em;
+    margin-left:2em ;
+    margin-right: 2em;
+}
+span{
+    display: flex;
+    margin-top: 5em;
+    gap: 15em;
+}
+.img1{
+    width: 30em;
+    height: 30em;
+    border-radius: 2em;
+    animation: fadeIn 1.2s ease-out 0.3s both, float 6s ease-in-out infinite;
+}
+.img2{
+    width:30em ;
+    height:20em ;
+    border-radius: 50%;
+    animation: fadeIn 1.2s ease-out 0.5s both, float 6s ease-in-out 0.5s infinite;
+}
+h2{
+    color: white;
+    transition: color 0.3s ease;
+    animation: fadeInUp 0.9s ease-out both;
+}
+
+button{
+  background-color: rgb(18, 16, 16);
+    color: #fefefd;
+    padding: 0.5em;
+    margin-left: 20em;
+    border-radius: 20em;
+    font-size: larger;
+    font-family: sans-serif;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    animation: fadeInUp 0.9s ease-out 0.4s both;
+}
+button:hover{
+    transform: scale(1.1);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+button:active{
+    transform: scale(0.96);
+}
+
+.img1{
+    cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.img1:hover{
+    transform:scale(1.05);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.35);
+}
+.img2{
+    cursor: pointer;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+.img2:hover{
+    transform:scale(1.05);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.35);
+}
+
+/* ===== Animations ===== */
+@keyframes float {
+    0%   { transform: translateY(0); }
+    50%  { transform: translateY(-20px); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+
+@media (min-width: 1600px){
+    nav{
+        margin-left: 45em;
+    }
+}
+
+@media (max-width: 1200px){
+    nav{
+        margin-left: 12em;
+    }
+    span{
+        gap: 6em;
+    }
+    button{
+        margin-left: 8em;
+    }
+}
+
+
+@media (max-width: 900px){
+    nav{
+        margin-left: 4em;
+        gap: 20px;
+    }
+    main{
+        flex-wrap: wrap;
+        margin-left: 1.5em;
+        margin-right: 1.5em;
+        gap: 2em;
+        justify-content: center;
+    }
+    span{
+        gap: 3em;
+        flex-wrap: wrap;
+    }
+    .img1{
+        width: 20em;
+        height: 20em;
+    }
+    .img2{
+        width: 20em;
+        height: 14em;
+    }
+    button{
+        margin-left: 2em;
+    }
+}
+
+@media (max-width: 600px){
+    nav{
+        flex-wrap: wrap;
+        margin-left: 1em;
+        justify-content: center;
+        gap: 14px;
+        font-size: medium;
+    }
+    main{
+        flex-direction: column;
+        align-items: center;
+        margin-left: 1em;
+        margin-right: 1em;
+        gap: 1.5em;
+    }
+    span{
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5em;
+    }
+    .img1{
+        width: 16em;
+        height: 16em;
+    }
+    .img2{
+        width: 16em;
+        height: 11em;
+    }
+    button{
+        margin-left: 0;
+        width: 80%;
+    }
+    .about p{
+        font-size: 16px;
+        max-width: 100%;
+    }
+}
+
+
+@media (max-width: 400px){
+    nav{
+        gap: 10px;
+        font-size: small;
+    }
+    .img1{
+        width: 13em;
+        height: 13em;
+        border-radius: 1.2em;
+    }
+    .img2{
+        width: 13em;
+        height: 9em;
+        border-radius: 10em;
+    }
+    .about p{
+        font-size: 14px;
+    }
+}

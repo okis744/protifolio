@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GRIDFORGE — Electric Class 8</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0b0f10;
+    --ink-2:#12171a;
+    --paper:#e7e9e4;
+    --paper-2:#dcdfd9;
+    --steel:#464c50;
+    --volt:#2f6bff;
+    --volt-glow: rgba(47,107,255,0.5);
+    --amber:#f2a93c;
+    --ink-text:#eef0ee;
+    --ink-text-dim:#8b9296;
+    --paper-text:#14181a;
+    --paper-text-dim:#5c6367;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--paper);
+    color:var(--paper-text);
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } }
+
+  .display{ font-family:'Big Shoulders Display', sans-serif; text-transform:uppercase; letter-spacing:0.5px; }
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  a{ color:inherit; text-decoration:none; }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 44px;
+    mix-blend-mode:difference;
+  }
+  .logo{ font-family:'Big Shoulders Display',sans-serif; font-weight:900; font-size:22px; letter-spacing:1px; color:#fff; }
+  .logo span{ color:var(--volt); }
+  .navlinks{ display:flex; gap:34px; font-size:13px; letter-spacing:1px; color:#fff; }
+  .navlinks a{ opacity:0.85; }
+  .navlinks a:hover{ opacity:1; }
+  @media (max-width:760px){ .navlinks{ display:none; } }
+
+  /* ---------- HERO ---------- */
+  #hero{
+    position:relative;
+    height:100vh; min-height:640px;
+    background: radial-gradient(ellipse at 30% 20%, #151b1e 0%, var(--ink) 60%);
+    overflow:hidden;
+  }
+  #hero canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+
+  .hazard-edge{
+    position:absolute; left:0; right:0; bottom:0; height:6px;
+    background: repeating-linear-gradient(45deg, var(--amber) 0 14px, #16191a 14px 28px);
+    z-index:5;
+  }
+
+  .hero-copy{
+    position:relative; z-index:6;
+    padding:150px 44px 0;
+    max-width:640px;
+    color:var(--ink-text);
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:3px;
+    color:var(--volt); margin-bottom:22px;
+  }
+  .eyebrow::before{ content:''; width:7px; height:7px; border-radius:50%; background:var(--volt); box-shadow:0 0 8px var(--volt); }
+
+  .hero-copy h1{
+    font-size:clamp(44px, 7vw, 92px);
+    font-weight:900; line-height:0.92; letter-spacing:0.5px;
+  }
+  .hero-copy p{
+    margin-top:22px; font-size:16px; line-height:1.6;
+    color:var(--ink-text-dim); max-width:460px;
+  }
+  .hero-ctas{ display:flex; gap:14px; margin-top:34px; flex-wrap:wrap; }
+  .btn{
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px; letter-spacing:1.5px;
+    padding:15px 26px; border-radius:2px; cursor:pointer; border:1px solid transparent;
+  }
+  .btn-primary{ background:var(--volt); color:#fff; box-shadow:0 0 24px var(--volt-glow); }
+  .btn-ghost{ border-color: rgba(238,240,238,0.35); color:var(--ink-text); }
+
+  /* spec plate — signature element */
+  .spec-plate{
+    position:absolute; right:44px; bottom:64px; z-index:6;
+    width:270px; background:linear-gradient(160deg,#e9ebe6,#cfd2cc);
+    border-radius:6px; padding:16px 16px 14px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.45), inset 0 0 0 1px rgba(255,255,255,0.4);
+    color:var(--paper-text);
+  }
+  .spec-plate .rivet{ position:absolute; width:7px; height:7px; border-radius:50%; background:#9a9d97; box-shadow:inset 0 1px 1px rgba(0,0,0,0.4), 0 1px 0 rgba(255,255,255,0.3); }
+  .spec-plate .rivet.tl{ top:8px; left:8px; } .spec-plate .rivet.tr{ top:8px; right:8px; }
+  .spec-plate .rivet.bl{ bottom:8px; left:8px; } .spec-plate .rivet.br{ bottom:8px; right:8px; }
+  .spec-plate svg{ width:100%; height:auto; display:block; margin-bottom:10px; }
+  .spec-plate .plate-title{ font-family:'Big Shoulders Display',sans-serif; font-weight:800; font-size:15px; letter-spacing:1px; }
+  .spec-plate .plate-sub{ font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:1px; color:var(--paper-text-dim); margin-top:2px;}
+  .spec-plate .plate-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; padding-top:10px; border-top:1px dashed #9a9d97; }
+  .spec-plate .plate-grid div{ font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--paper-text-dim); }
+  .spec-plate .plate-grid b{ display:block; font-family:'Big Shoulders Display',sans-serif; font-size:19px; color:var(--paper-text); font-weight:800; letter-spacing:0; }
+  @media (max-width:900px){ .spec-plate{ display:none; } }
+
+  .scrollcue{
+    position:absolute; bottom:22px; left:50%; transform:translateX(-50%); z-index:6;
+    font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:3px; color:var(--ink-text-dim);
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+  }
+  .scrollcue .line{ width:1px; height:26px; background:linear-gradient(var(--volt), transparent); animation:pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{opacity:0.3;} 50%{opacity:1;} }
+
+  /* ---------- REVEAL ---------- */
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- STATS STRIP ---------- */
+  #stats{
+    background:var(--ink); color:var(--ink-text);
+    display:grid; grid-template-columns:repeat(4,1fr);
+    padding:56px 44px;
+  }
+  .stat{ border-left:1px solid rgba(238,240,238,0.15); padding-left:22px; }
+  .stat:first-child{ border-left:none; }
+  .stat .num{ font-family:'Big Shoulders Display',sans-serif; font-weight:900; font-size:clamp(34px,4vw,54px); color:var(--volt); line-height:1; }
+  .stat .lbl{ margin-top:8px; font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:2px; color:var(--ink-text-dim); }
+  @media (max-width:760px){ #stats{ grid-template-columns:1fr 1fr; row-gap:34px;} .stat:nth-child(3){ border-left:none;} }
+
+  /* ---------- FEATURES ---------- */
+  #features{ padding:120px 44px 100px; }
+  .section-head{ max-width:640px; margin-bottom:64px; }
+  .section-head .eyebrow{ color:#8a6f2a; }
+  .section-head .eyebrow::before{ background:var(--amber); box-shadow:0 0 8px var(--amber); }
+  .section-head h2{ font-size:clamp(30px,4vw,48px); font-weight:900; letter-spacing:0.5px; }
+  .feature-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--paper-text); }
+  .feature-card{ background:var(--paper); padding:38px 32px; min-height:260px; display:flex; flex-direction:column; justify-content:space-between; }
+  .feature-card .idx{ font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--paper-text-dim); letter-spacing:2px; }
+  .feature-card h3{ font-family:'Big Shoulders Display',sans-serif; font-size:26px; font-weight:800; margin-top:70px; }
+  .feature-card p{ margin-top:12px; font-size:14px; line-height:1.6; color:var(--paper-text-dim); }
+  @media (max-width:900px){ .feature-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- GALLERY (image of the truck) ---------- */
+  #gallery{ background:var(--paper-2); padding:100px 44px 120px; }
+  .gallery-grid{ display:grid; grid-template-columns:1.4fr 1fr; gap:18px; }
+  .gallery-grid > div{ border-radius:4px; overflow:hidden; position:relative; background:#cfd2cc; }
+  .gallery-grid img, .gallery-grid svg{ width:100%; height:100%; object-fit:cover; display:block; }
+  .g-tall{ grid-row: span 2; height:520px; }
+  .g-short{ height:251px; }
+  .g-caption{
+    position:absolute; left:0; right:0; bottom:0; padding:16px 18px;
+    background:linear-gradient(transparent, rgba(0,0,0,0.65));
+    color:#fff; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:1px;
+  }
+  @media (max-width:900px){ .gallery-grid{ grid-template-columns:1fr; } .g-tall{ height:360px; } }
+
+  /* ---------- CTA / FOOTER ---------- */
+  #cta{ background:var(--ink); color:var(--ink-text); padding:120px 44px; text-align:center; }
+  #cta h2{ font-family:'Big Shoulders Display',sans-serif; font-size:clamp(36px,6vw,72px); font-weight:900; max-width:800px; margin:0 auto; }
+  #cta p{ margin-top:16px; color:var(--ink-text-dim); }
+  .reserve-form{ display:flex; justify-content:center; gap:10px; margin-top:36px; flex-wrap:wrap; }
+  .reserve-form input{
+    background:transparent; border:1px solid rgba(238,240,238,0.3); color:#fff;
+    padding:15px 18px; font-family:'IBM Plex Mono',monospace; font-size:13px; width:280px; border-radius:2px;
+  }
+  .reserve-form input::placeholder{ color:var(--ink-text-dim); }
+
+  footer{
+    background:var(--ink); color:var(--ink-text-dim);
+    padding:34px 44px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px;
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:1px;
+    border-top:1px solid rgba(238,240,238,0.12);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">GRID<span>FORGE</span></div>
+  <div class="navlinks">
+    <a href="#stats">Vehicle</a>
+    <a href="#features">Charging</a>
+    <a href="#gallery">Fleet</a>
+    <a href="#cta">Reserve</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <canvas id="c"></canvas>
+  <div class="hazard-edge"></div>
+
+  <div class="hero-copy">
+    <div class="eyebrow">GF-1 · FIRST PRODUCTION RUN 2027</div>
+    <h1 class="display">Electric.<br>Class&nbsp;8.<br>No excuses.</h1>
+    <p>500 miles on a charge. 82,000 lb GVWR. Built for the fleets that can't afford downtime — and can't afford diesel anymore.</p>
+    <div class="hero-ctas">
+      <div class="btn btn-primary mono">RESERVE THE GF-1</div>
+      <div class="btn btn-ghost mono">DOWNLOAD SPEC SHEET</div>
+    </div>
+  </div>
+
+  <!-- signature element: VIN-plate style spec card with a real illustrated image of the truck -->
+  <div class="spec-plate">
+    <div class="rivet tl"></div><div class="rivet tr"></div><div class="rivet bl"></div><div class="rivet br"></div>
+    <svg viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
+      <rect width="240" height="120" fill="#c3c7c0"/>
+      <rect x="0" y="86" width="240" height="34" fill="#9aa199"/>
+      <rect x="18" y="46" width="70" height="40" rx="4" fill="#1b2124"/>
+      <rect x="86" y="58" width="118" height="28" rx="3" fill="#252c30"/>
+      <rect x="24" y="52" width="26" height="18" rx="2" fill="#2f6bff" opacity="0.85"/>
+      <rect x="90" y="62" width="108" height="6" fill="#2f6bff" opacity="0.6"/>
+      <circle cx="46" cy="92" r="14" fill="#111516"/>
+      <circle cx="46" cy="92" r="6" fill="#5a6166"/>
+      <circle cx="178" cy="92" r="14" fill="#111516"/>
+      <circle cx="178" cy="92" r="6" fill="#5a6166"/>
+      <circle cx="130" cy="92" r="14" fill="#111516"/>
+      <circle cx="130" cy="92" r="6" fill="#5a6166"/>
+      <rect x="18" y="46" width="70" height="6" fill="#3a4148"/>
+    </svg>
+    <div class="plate-title">GF-1 TRACTOR</div>
+    <div class="plate-sub">SERIAL GF1-2027-000112</div>
+    <div class="plate-grid">
+      <div>RANGE<b>500mi</b></div>
+      <div>GVWR<b>82,000lb</b></div>
+      <div>MOTOR<b>Dual, 1,000hp</b></div>
+      <div>0–60<b>~20s loaded</b></div>
+    </div>
+  </div>
+
+  <div class="scrollcue"><div class="line"></div>SCROLL</div>
+</section>
+
+<section id="stats">
+  <div class="stat"><div class="num display">500<span class="mono" style="font-size:16px;">mi</span></div><div class="lbl">EPA-EST. RANGE</div></div>
+  <div class="stat"><div class="num display">82K</div><div class="lbl">LB GVWR</div></div>
+  <div class="stat"><div class="num display">30<span class="mono" style="font-size:16px;">min</span></div><div class="lbl">TO 80% CHARGE</div></div>
+  <div class="stat"><div class="num display">1,000</div><div class="lbl">HP, DUAL MOTOR</div></div>
+</section>
+
+<section id="features">
+  <div class="section-head reveal">
+    <div class="eyebrow">WHY FLEETS SWITCH</div>
+    <h2 class="display">Three reasons dispatch stops worrying.</h2>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card reveal">
+      <div class="idx mono">01 / RANGE</div>
+      <div>
+        <h3 class="display">A full day, one charge.</h3>
+        <p>The 500-mile pack is sized around real dispatch routes, not lab conditions — drivers plug in at the yard, not on the shoulder.</p>
+      </div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="idx mono">02 / CHARGING</div>
+      <div>
+        <h3 class="display">Megawatt charging.</h3>
+        <p>GRIDFORGE depots hit 80% in the length of a mandated driver break. No detour, no idle hours.</p>
+      </div>
+    </div>
+    <div class="feature-card reveal">
+      <div class="idx mono">03 / UPTIME</div>
+      <div>
+        <h3 class="display">Fewer moving parts.</h3>
+        <p>No engine, no transmission, no DEF. Fleet techs report 40% fewer scheduled service visits versus diesel Class 8.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="section-head reveal">
+    <div class="eyebrow">GF-1 IN THE FIELD</div>
+    <h2 class="display">Built on the line. Tested on the road.</h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="g-tall reveal">
+      <svg viewBox="0 0 500 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#cfd9e0"/><stop offset="1" stop-color="#9fb0ba"/>
+          </linearGradient>
+        </defs>
+        <rect width="500" height="700" fill="url(#sky)"/>
+        <rect y="460" width="500" height="240" fill="#6b7278"/>
+        <rect y="454" width="500" height="8" fill="#e7e9e4" opacity="0.7"/>
+        <g transform="translate(90,330)">
+          <rect x="0" y="70" width="150" height="110" rx="6" fill="#1b2124"/>
+          <rect x="150" y="40" width="230" height="140" rx="4" fill="#2a3034"/>
+          <rect x="20" y="90" width="60" height="45" rx="4" fill="#2f6bff"/>
+          <circle cx="40" cy="200" r="34" fill="#0d0f10"/>
+          <circle cx="40" cy="200" r="14" fill="#565c60"/>
+          <circle cx="180" cy="200" r="34" fill="#0d0f10"/>
+          <circle cx="180" cy="200" r="14" fill="#565c60"/>
+          <circle cx="330" cy="200" r="34" fill="#0d0f10"/>
+          <circle cx="330" cy="200" r="14" fill="#565c60"/>
+        </g>
+      </svg>
+      <div class="g-caption">GF-1 TRACTOR · MOJAVE TEST TRACK</div>
+    </div>
+    <div class="g-short reveal">
+      <svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <rect width="500" height="300" fill="#dfe2dc"/>
+        <rect y="210" width="500" height="90" fill="#b9bdb6"/>
+        <rect x="30" y="60" width="70" height="150" fill="#2a3034"/>
+        <rect x="130" y="60" width="70" height="150" fill="#2a3034"/>
+        <rect x="230" y="60" width="70" height="150" fill="#2a3034"/>
+        <rect x="330" y="60" width="70" height="150" fill="#2a3034"/>
+        <rect x="30" y="150" width="70" height="10" fill="#2f6bff"/>
+        <rect x="130" y="150" width="70" height="10" fill="#2f6bff"/>
+        <rect x="230" y="150" width="70" height="10" fill="#2f6bff"/>
+        <rect x="330" y="150" width="70" height="10" fill="#2f6bff"/>
+      </svg>
+      <div class="g-caption">DEPOT CHARGING · 96 BAYS</div>
+    </div>
+    <div class="g-short reveal">
+      <svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <rect width="500" height="300" fill="#14181a"/>
+        <circle cx="250" cy="150" r="120" fill="#1b2124"/>
+        <path d="M170 150 A80 80 0 0 1 330 150" stroke="#2f6bff" stroke-width="10" fill="none"/>
+        <rect x="150" y="200" width="200" height="16" rx="8" fill="#3a4148"/>
+        <circle cx="250" cy="150" r="6" fill="#2f6bff"/>
+      </svg>
+      <div class="g-caption">DRIVER ASSIST DISPLAY</div>
+    </div>
+  </div>
+</section>
+
+<section id="cta">
+  <h2 class="reveal">Reserve your GF-1 build slot.</h2>
+  <p class="reveal">$2,500 refundable deposit. Deliveries begin Q2 2027.</p>
+  <div class="reserve-form reveal">
+    <input type="email" placeholder="fleet@company.com" class="mono">
+    <div class="btn btn-primary mono">RESERVE NOW</div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 GRIDFORGE MOTORS</div>
+  <div>PRESS &nbsp;·&nbsp; CAREERS &nbsp;·&nbsp; FLEET SALES &nbsp;·&nbsp; SUPPORT</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  const canvas = document.getElementById('c');
+  const hero = document.getElementById('hero');
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:false});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  function size(){ renderer.setSize(hero.clientWidth, hero.clientHeight); }
+  size();
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x0b0f10, 9, 30);
+  scene.background = new THREE.Color(0x0b0f10);
+
+  const camera = new THREE.PerspectiveCamera(38, hero.clientWidth/hero.clientHeight, 0.1, 100);
+  camera.position.set(3.6, 1.7, 8.2);
+  camera.lookAt(0, 0.2, 0);
+
+  scene.add(new THREE.AmbientLight(0x556066, 0.6));
+  const key = new THREE.DirectionalLight(0xdfe6ff, 1.05);
+  key.position.set(5,8,4);
+  scene.add(key);
+  const volt = new THREE.PointLight(0x2f6bff, 1.4, 12);
+  volt.position.set(-1.5,1,2.5);
+  scene.add(volt);
+  const rim = new THREE.DirectionalLight(0x2f6bff, 0.35);
+  rim.position.set(-6,3,-4);
+  scene.add(rim);
+
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(200,200),
+    new THREE.MeshStandardMaterial({color:0x0e1214, roughness:0.95})
+  );
+  ground.rotation.x = -Math.PI/2;
+  ground.position.y = -1.05;
+  scene.add(ground);
+  const grid = new THREE.GridHelper(200,100,0x1c2226,0x141819);
+  grid.position.y = -1.04;
+  scene.add(grid);
+
+  // materials
+  const steelMat = new THREE.MeshStandardMaterial({color:0x3a4148, metalness:0.75, roughness:0.3});
+  const darkMat  = new THREE.MeshStandardMaterial({color:0x1b2124, metalness:0.6, roughness:0.4});
+  const voltMat  = new THREE.MeshStandardMaterial({color:0x2f6bff, metalness:0.3, roughness:0.35, emissive:0x0a1a4a, emissiveIntensity:0.6});
+  const glassMat = new THREE.MeshStandardMaterial({color:0x9fc4ff, metalness:0.1, roughness:0.1, emissive:0x123055, emissiveIntensity:0.4});
+  const rubberMat= new THREE.MeshStandardMaterial({color:0x101214, roughness:0.9});
+  const rimMat   = new THREE.MeshStandardMaterial({color:0x8a8f93, metalness:0.9, roughness:0.25});
+
+  const truck = new THREE.Group();
+  scene.add(truck);
+
+  function box(w,h,d,mat,x,y,z){
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), mat);
+    m.position.set(x,y,z);
+    truck.add(m);
+    return m;
+  }
+  function wheelAt(x,y,z){
+    const g = new THREE.Group();
+    const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.46,0.46,0.36,20), rubberMat);
+    tire.rotation.z = Math.PI/2;
+    g.add(tire);
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.2,0.38,10), rimMat);
+    hub.rotation.z = Math.PI/2;
+    g.add(hub);
+    g.position.set(x,y,z);
+    truck.add(g);
+    return g;
+  }
+
+  // cab
+  box(1.5,1.15,1.5, steelMat, 0, 0.15, -2.05);
+  box(1.42,0.55,1.35, glassMat, 0, 0.75, -2.05);
+  box(1.6,0.55,1.7, darkMat, 0, -0.35, -2.15);
+  // charge port indicator
+  const port = box(0.16,0.16,0.05, voltMat, -0.78, 0.05, -2.05);
+
+  // trailer
+  box(1.9,1.75,4.3, steelMat, 0, 0.15, 1.15);
+  box(1.92,0.15,4.3, darkMat, 0, -0.75, 1.15);
+  // volt stripe on trailer
+  box(1.92,0.14,4.3, voltMat, 0, -0.05, 1.15);
+
+  // wheels
+  wheelAt(-1.0,-0.95,-2.1); wheelAt(1.0,-0.95,-2.1);
+  wheelAt(-1.02,-0.95,0.1); wheelAt(1.02,-0.95,0.1);
+  wheelAt(-1.02,-0.95,1.5); wheelAt(1.02,-0.95,1.5);
+  wheelAt(-1.02,-0.95,2.6); wheelAt(1.02,-0.95,2.6);
+
+  const wheels = truck.children.filter(c => c.type === 'Group');
+
+  // ---- animation: drive in, then idle loop ----
+  const clock = new THREE.Clock();
+  let entrance = 0; // 0..1
+  truck.position.x = -13;
+
+  let mouseX = 0, mouseY = 0;
+  window.addEventListener('mousemove', e=>{
+    const r = hero.getBoundingClientRect();
+    mouseX = ((e.clientX - r.left)/r.width - 0.5);
+    mouseY = ((e.clientY - r.top)/r.height - 0.5);
+  });
+
+  function easeOutCubic(t){ return 1 - Math.pow(1-t,3); }
+
+  function animate(){
+    requestAnimationFrame(animate);
+    const dt = Math.min(clock.getDelta(), 0.05);
+    const t = clock.elapsedTime;
+
+    if(entrance < 1){
+      entrance = Math.min(1, entrance + dt*0.45);
+      const e = easeOutCubic(entrance);
+      truck.position.x = -13 + 13*e;
+      wheels.forEach(w => w.rotation.x -= dt * 14);
+    } else {
+      truck.position.x = 0;
+      // idle: slow continuous roll + gentle suspension bob
+      wheels.forEach(w => w.rotation.x -= dt * 1.6);
+      truck.position.y = Math.sin(t*1.1)*0.025;
+    }
+
+    volt.intensity = 1.4 + Math.sin(t*2.4)*0.3;
+
+    camera.position.x = 3.6 + mouseX*0.6;
+    camera.position.y = 1.7 - mouseY*0.3;
+    camera.lookAt(0,0.2,0);
+
+    renderer.render(scene, camera);
+  }
+
+  window.addEventListener('resize', ()=>{
+    size();
+    camera.aspect = hero.clientWidth/hero.clientHeight;
+    camera.updateProjectionMatrix();
+  });
+
+  animate();
+})();
+
+// ---- scroll reveal ----
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(en=>{ if(en.isIntersecting) en.target.classList.add('in'); });
+}, {threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
