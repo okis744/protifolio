@@ -57,13 +57,7 @@ nav a {
     transition: color 0.25s ease, background-color 0.25s ease;
 }
 
-nav a:hover,
-nav a:focus {
-    color: var(--dark);
-    background-color: var(--accent);
-}
 
-/* ---------- MAIN / LAYOUT ---------- */
 main {
     display: flex;
     flex-wrap: wrap;
@@ -75,7 +69,7 @@ main {
     padding: 4rem 2rem;
 }
 
-/* ---------- IMAGES ---------- */
+
 .image {
     flex: 1 1 300px;
     display: flex;
@@ -99,7 +93,6 @@ main {
     transform: scale(1.03);
 }
 
-/* ---------- ARTICLE / TEXT PANEL ---------- */
 article {
     flex: 1 1 400px;
 }
@@ -123,8 +116,7 @@ article {
     font-size: 1rem;
     text-align: justify;
 }
-
-/* ---------- BUTTON ---------- */
+/
 .button {
     margin-top: 1.5rem;
 }
@@ -138,15 +130,15 @@ article {
     letter-spacing: 1px;
     border-radius: var(--radius);
     cursor: pointer;
-    transition: background-color 0.25s ease, transform 0.25s ease;
+    /* transition: background-color 0.25s ease, transform 0.25s ease; */
 }
 
-.button button:hover {
+/* .button button:hover {
     background-color: var(--accent-2);
     transform: translateY(-2px);
-}
+} */
 
-/* ---------- SECOND SECTION (skills span/main) ---------- */
+
 span main {
     padding-top: 0;
 }
@@ -156,7 +148,7 @@ span .about p {
     text-align: justify;
 }
 
-/* ---------- RESPONSIVE ---------- */
+
 @media (max-width: 700px) {
     nav {
         gap: 1.2rem;
